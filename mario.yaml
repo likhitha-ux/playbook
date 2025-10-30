@@ -1,0 +1,16 @@
+- name: Deploy supermario App on worker2
+  hosts: worker2
+  become: yes
+  tasks:
+    - name: Stop old container
+      command: docker rm -f supermario
+      ignore_errors: yes
+
+    - name: Pull latest image
+      command: docker pull likhithaaa/supermario:latest
+
+    - name: Run new container
+      command: >
+        docker run -d --name supermario
+        -p 8081:80
+       likhithaaa/supermario:latest
